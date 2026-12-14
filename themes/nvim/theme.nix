@@ -31,7 +31,7 @@ in
     in
     {
       packages.${targetName} = pkgs.vimUtils.buildVimPlugin {
-        pname = "${themeName}-${targetName}";
+        pname = "${themeName}.${targetName}";
         version = self.shortRev or "dirty";
         src = ./dist;
       };
