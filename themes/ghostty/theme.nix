@@ -1,9 +1,27 @@
-{ paletteFile, themeName, ... }:
+{
+  lib,
+  paletteFile,
+  themeName,
+  ...
+}:
 let
   targetName = baseNameOf ./.;
+
+  flavors = {
+    dark = "${lib.toSentenceCase themeName} Dark.conf";
+    light = "${lib.toSentenceCase themeName} Light.conf";
+  };
 in
 {
-  flake.lib.themes.${targetName} = ./dist;
+  flake.lib.themes.${targetName} = {
+    path = ./dist;
+    flavors = lib.mapAttrs (
+      flavor: flavorName:
+      lib.throwIfNot (builtins.pathExists ./dist/${flavorName})
+        "lib.themes.${targetName}: flavors.${flavor} is \"${flavorName}\", but there is no dist/${flavorName}"
+        flavorName
+    ) flavors;
+  };
 
   perSystem =
     { pkgs, ... }:

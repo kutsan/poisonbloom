@@ -1,9 +1,29 @@
-{ paletteFile, themeName, ... }:
+{
+  lib,
+  paletteFile,
+  themeName,
+  ...
+}:
 let
   targetName = baseNameOf ./.;
+
+  flavors = {
+    dark = "${themeName}-dark";
+    light = "${themeName}-light";
+  };
+
+  gitconfigFile = ./dist/${themeName}.gitconfig;
 in
 {
-  flake.lib.themes.${targetName} = ./dist/${themeName}.gitconfig;
+  flake.lib.themes.${targetName} = {
+    path = gitconfigFile;
+    flavors = lib.mapAttrs (
+      flavor: flavorName:
+      lib.throwIfNot (lib.hasInfix "[delta \"${flavorName}\"]" (builtins.readFile gitconfigFile))
+        "lib.themes.${targetName}: flavors.${flavor} is \"${flavorName}\", but there is no [delta \"${flavorName}\"] section in dist/${themeName}.gitconfig"
+        flavorName
+    ) flavors;
+  };
 
   perSystem =
     { pkgs, ... }:

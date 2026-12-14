@@ -1,11 +1,26 @@
-{ paletteFile, themeName, ... }:
+{
+  lib,
+  paletteFile,
+  themeName,
+  ...
+}:
 let
   targetName = baseNameOf ./.;
+
+  flavors = {
+    dark = "${themeName}-dark";
+    light = "${themeName}-light";
+  };
 in
 {
   flake.lib.themes.${targetName} = {
-    "${themeName}-dark" = ./dist/${themeName}-dark.yazi;
-    "${themeName}-light" = ./dist/${themeName}-light.yazi;
+    path = ./dist;
+    flavors = lib.mapAttrs (
+      flavor: flavorName:
+      lib.throwIfNot (builtins.pathExists ./dist/${flavorName}.yazi/flavor.toml)
+        "lib.themes.${targetName}: flavors.${flavor} is \"${flavorName}\", but there is no dist/${flavorName}.yazi/flavor.toml"
+        flavorName
+    ) flavors;
   };
 
   perSystem =

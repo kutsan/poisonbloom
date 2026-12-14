@@ -1,9 +1,32 @@
-{ paletteFile, themeName, ... }:
+{
+  lib,
+  paletteFile,
+  themeName,
+  ...
+}:
 let
   targetName = baseNameOf ./.;
+
+  flavors = {
+    dark = "${lib.toSentenceCase themeName} Dark";
+    light = "${lib.toSentenceCase themeName} Light";
+  };
+
+  themeJsonFile = ./dist/${themeName}.json;
 in
 {
-  flake.lib.themes.${targetName} = ./dist/${themeName}.json;
+  flake.lib.themes.${targetName} = {
+    path = themeJsonFile;
+    flavors = lib.mapAttrs (
+      flavor: flavorName:
+      lib.throwIfNot
+        (lib.any (
+          theme: theme.name == flavorName && theme.appearance == flavor
+        ) (lib.importJSON themeJsonFile).themes)
+        "lib.themes.${targetName}: flavors.${flavor} is \"${flavorName}\", but there is no theme named \"${flavorName}\" with appearance \"${flavor}\" in dist/${themeName}.json"
+        flavorName
+    ) flavors;
+  };
 
   perSystem =
     { pkgs, ... }:
