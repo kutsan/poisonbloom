@@ -24,7 +24,7 @@
 "variable.builtin" = "red"
 "variable.other.member" = "blue"
 
-"label" = "sapphire" # used for lifetimes
+"label" = "sapphire"  # used for lifetimes
 
 "punctuation" = "overlay2"
 "punctuation.special" = "sky"
@@ -41,7 +41,7 @@
 
 "namespace" = { fg = "yellow", modifiers = ["italic"] }
 
-"special" = "blue" # fuzzy highlight
+"special" = "blue"  # fuzzy highlight
 
 "markup.heading.1" = "red"
 "markup.heading.2" = "peach"
@@ -75,8 +75,8 @@
 "ui.statusline" = { fg = "subtext1", bg = "mantle" }
 "ui.statusline.inactive" = { fg = "surface2", bg = "mantle" }
 "ui.statusline.normal" = { fg = "base", bg = "rosewater", modifiers = ["bold"] }
-"ui.statusline.insert" = { fg = "base", bg = "green", modifiers = ["bold"]  }
-"ui.statusline.select" = { fg = "base", bg = "mauve", modifiers = ["bold"]  }
+"ui.statusline.insert" = { fg = "base", bg = "green", modifiers = ["bold"] }
+"ui.statusline.select" = { fg = "base", bg = "mauve", modifiers = ["bold"] }
 
 "ui.popup" = { fg = "text", bg = "surface0" }
 "ui.window" = { fg = "crust" }
