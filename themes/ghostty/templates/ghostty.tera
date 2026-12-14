@@ -3,7 +3,7 @@ whiskers:
   version: "^2.9.0"
   matrix:
     - flavor: ["latte", "mocha"]
-  filename: "themes/ghostty/Poisonbloom {% if flavor.dark %}Dark{% else %}Light{% endif %}.conf"
+  filename: "dist/Poisonbloom {% if flavor.dark %}Dark{% else %}Light{% endif %}.conf"
   hex_format: "#{{r}}{{g}}{{b}}"
 ---
 {%- set term = ansi[flavor.identifier] -%}

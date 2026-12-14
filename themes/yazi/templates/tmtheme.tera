@@ -3,7 +3,7 @@ whiskers:
   version: "^2.9.0"
   matrix:
     - flavor: ["latte", "mocha"]
-  filename: "themes/bat/Poisonbloom {% if flavor.dark %}Dark{% else %}Light{% endif %}.tmTheme"
+  filename: "dist/poisonbloom-{% if flavor.dark %}dark{% else %}light{% endif %}.yazi/tmtheme.xml"
   hex_format: "#{{r}}{{g}}{{b}}"
 ---
 <?xml version="1.0" encoding="UTF-8"?>

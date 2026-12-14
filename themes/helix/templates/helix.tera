@@ -3,7 +3,7 @@ whiskers:
   version: "^2.3.0"
   matrix:
     - flavor: ["latte", "mocha"]
-  filename: "themes/helix/poisonbloom-{% if flavor.dark %}dark{% else %}light{% endif %}.toml"
+  filename: "dist/poisonbloom-{% if flavor.dark %}dark{% else %}light{% endif %}.toml"
 variant: "default"
 ---
 

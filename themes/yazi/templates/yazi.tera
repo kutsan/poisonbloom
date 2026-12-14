@@ -3,7 +3,7 @@ whiskers:
   version: "^2.2.0"
   matrix:
     - flavor: ["latte", "mocha"]
-  filename: "themes/yazi/poisonbloom-{% if flavor.dark %}dark{% else %}light{% endif %}.yazi/flavor.toml"
+  filename: "dist/poisonbloom-{% if flavor.dark %}dark{% else %}light{% endif %}.yazi/flavor.toml"
   hex_format: "#{{r}}{{g}}{{b}}{{z}}"
 accent: "blue"
 ---
